@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+}
+
+
+<div style="display:flex; justify-content:center; align-items:center; height:100vh; background-color:#f0f0f0;">
+    <div style="background-color:aqua; padding:30px; width:300px; text-align:center; border-radius:10px; box-shadow:0px 0px 10px gray;">
+    <h2>Training Dashboard</h2>
+
+    <br />
+
+    <!-- Section 1 -->
+    <a href="/Account/Page1">
+        <button>Start Information</button>
+    </a>
+
+    <br /><br />
+
+    <!-- Section 2 -->
+    @if (ViewBag.Section1Done == true)
+    {
+        <a href="/Account/Page6">
+            <button>Second Section</button>
+        </a>
+    }
+    else
+    {
+        <button disabled>Second Section 🔒</button>
+    }
+
+    <br /><br />
+
+    <!-- Complete -->
+    @if (ViewBag.Section2Done == true)
+    {
+        <button onclick="showPopup()">Complete</button>
+    }
+</div>
+</div>
+
+
+<script>
+    function showPopup() {
+        alert("Your training completed 🎉");
+    }
+</script>

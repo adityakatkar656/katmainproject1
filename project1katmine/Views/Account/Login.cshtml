@@ -1,0 +1,37 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<div class="center-container">
+    <div class="login-box">
+<h2>Login with OTP</h2>
+
+<!-- Mobile Number -->
+<form method="post" action="/Account/SendOtp">
+    <input type="text" name="mobileNumber" placeholder="Enter Mobile Number" />
+    <button type="submit">Send OTP</button>
+</form>
+
+<br />
+
+<!-- OTP Section -->
+@if (ViewBag.ShowOtp != null)
+{
+    <div>
+        <h3>Enter OTP</h3>
+
+        <p>OTP (testing): @ViewBag.OTP</p>
+
+        <form method="post" action="/Account/VerifyOtp">
+            <input type="text" name="enteredOtp" placeholder="Enter OTP" />
+            <button type="submit">Verify</button>
+        </form>
+
+        <p style="color:red">@ViewBag.Message</p>
+    </div>
+}
+   </div>
+</div>

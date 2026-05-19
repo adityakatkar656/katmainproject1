@@ -1,0 +1,68 @@
+﻿@{
+    Layout = null;
+}
+
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+
+<div style="text-align:center">
+    <h2>Training PDF - Section 2</h2>
+
+    <canvas id="pdfCanvas"></canvas>
+    <div class="nav-buttons">
+        <button onclick="prevPage()">Previous</button>
+        <button onclick="nextPage()">Next</button>
+    </div>
+</div>
+
+<br />
+
+@* //<button onclick="nextPage()">Next</button> *@
+
+<script>
+    let url = '/files/second.pdf';
+    let pdfDoc = null;
+    let currentPage = 1;
+    let totalPages = 0;
+
+    pdfjsLib.getDocument(url).promise.then(function(pdf) {
+        pdfDoc = pdf;
+        totalPages = pdf.numPages;
+        renderPage(currentPage);
+    });
+    function renderPage(num) {
+        pdfDoc.getPage(num).then(function(page) {
+
+            let canvas = document.getElementById('pdfCanvas');
+            let ctx = canvas.getContext('2d');
+
+            let viewport = page.getViewport({ scale: 1.5 });
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+
+            // Proper render
+            page.render({
+                canvasContext: ctx,
+                viewport: viewport
+            });
+
+            // 🔥 Scroll top la gheun ja
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        });
+    }
+
+    function nextPage() {
+        currentPage++;
+
+        if (currentPage <= totalPages) {
+            renderPage(currentPage);
+        } else {
+            window.location.href = "/Account/CompleteSection2";
+        }
+    }
+</script>
